@@ -24,8 +24,12 @@
     --blue-color-300: #8b00f3;
 }
 
-ion-header {
+ion-header, ion-footer {
     box-shadow: none !important;
+}
+
+ion-button {
+    text-transform: initial;
 }
 
 .alert-botao {
