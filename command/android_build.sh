@@ -1,4 +1,4 @@
-rm -rf ../www
+# rm -rf ../www
 # rm -rf ../android
 # npm install @capacitor/android
 # npx cap add android
