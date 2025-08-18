@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonFooter, IonIcon, IonLabel, LoadingController } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { cloudDoneOutline, eyeOffOutline, eyeOutline, linkOutline, lockClosedOutline, mailOpenOutline, mailOutline, personOutline, shieldOutline, closeOutline, chevronBackOutline } from 'ionicons/icons';
+import { chevronBackOutline, closeOutline, cloudDoneOutline, eyeOffOutline, eyeOutline, linkOutline, lockClosedOutline, mailOpenOutline, mailOutline, personOutline, shieldOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-register',
