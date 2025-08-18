@@ -9,7 +9,9 @@ import { SplashScreen } from '@capacitor/splash-screen';
 })
 export class AppComponent {
 
-  constructor() {}
+  constructor() {
+    this.apresentarSplashScreen();
+  }
 
   public async apresentarSplashScreen() {
     await SplashScreen.show({

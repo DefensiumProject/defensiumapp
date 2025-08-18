@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { IonButton, IonContent, IonFooter, IonIcon, IonLabel, LoadingController } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { cloudDoneOutline, eyeOffOutline, eyeOutline, linkOutline, lockClosedOutline, mailOpenOutline, mailOutline, personOutline, shieldOutline } from 'ionicons/icons';
@@ -20,6 +21,8 @@ export class LoginPage implements OnInit {
 
   private loadingController = inject(LoadingController);
 
+  private router = inject(Router);
+
   constructor() {
     addIcons({mailOpenOutline,shieldOutline,eyeOffOutline,eyeOutline,linkOutline,lockClosedOutline,cloudDoneOutline,personOutline,mailOutline});
   }
@@ -38,12 +41,16 @@ export class LoginPage implements OnInit {
 
   public async apresentarLoad() {
     const loading = await this.loadingController.create({
-      message: 'Realizando Login...',
+      message: "Realizando Login...",
     });
     loading.present();
     setTimeout(() => {
       loading.dismiss();
     }, 3000);
+  }
+
+  public redirecionarTelaRegister() {
+    this.router.navigateByUrl("register");
   }
 
 }
