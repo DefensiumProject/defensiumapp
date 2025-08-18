@@ -24,7 +24,8 @@
     --blue-color-300: #8b00f3;
 }
 
-ion-header, ion-footer {
+ion-header,
+ion-footer {
     box-shadow: none !important;
 }
 
@@ -33,5 +34,9 @@ ion-button {
 }
 
 .alert-botao {
-  text-transform: initial;
+    text-transform: initial;
+}
+
+.ion-safe-area-top {
+    padding-top: env(safe-area-inset-top);
 }

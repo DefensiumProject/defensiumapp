@@ -21,6 +21,11 @@ const config: CapacitorConfig = {
       spinnerColor: '#999999',
       layoutName: 'launch_screen',
     },
+    StatusBar: {
+      style: 'DARK',
+      backgroundColor: '#ffffff',
+      overlaysWebView: false
+    }
   },
 };
 

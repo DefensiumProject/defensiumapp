@@ -1,6 +1,6 @@
 {
   "name": "Defensium",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "author": "Ionic Framework",
   "homepage": "https://ionicframework.com/",
   "scripts": {
@@ -27,7 +27,7 @@
     "@capacitor/haptics": "7.0.2",
     "@capacitor/keyboard": "7.0.2",
     "@capacitor/splash-screen": "^7.0.2",
-    "@capacitor/status-bar": "7.0.2",
+    "@capacitor/status-bar": "^7.0.2",
     "@ionic/angular": "^8.0.0",
     "ionicons": "^7.0.0",
     "rxjs": "~7.8.0",

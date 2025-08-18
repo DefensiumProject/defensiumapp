@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { Component, inject } from '@angular/core';
 import { SplashScreen } from '@capacitor/splash-screen';
+import { StatusBar, Style } from '@capacitor/status-bar';
+import { Platform } from '@ionic/angular';
+import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +10,8 @@ import { SplashScreen } from '@capacitor/splash-screen';
   imports: [IonApp, IonRouterOutlet],
 })
 export class AppComponent {
+
+  private platform = inject(Platform);
 
   constructor() {
     this.apresentarSplashScreen();
@@ -17,6 +21,14 @@ export class AppComponent {
     await SplashScreen.show({
       autoHide: true,
       showDuration: 6000
+    });
+  }
+
+  public initializeApp() {
+    this.platform.ready().then(() => {
+      StatusBar.show();
+      StatusBar.setStyle({ style: Style.Dark });
+      StatusBar.setBackgroundColor({ color: '#ffffff' });
     });
   }
 
