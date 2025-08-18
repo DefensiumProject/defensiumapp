@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  url: "http://127.0.0.1:8080/defensium"
+  url: "http://192.168.1.4:8080/defensium"
 };

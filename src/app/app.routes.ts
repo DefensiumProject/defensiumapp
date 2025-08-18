@@ -3,7 +3,8 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'tabmenu/principal',
+    // redirectTo: 'tabmenu/principal',
+    redirectTo: "login",
     pathMatch: 'full',
   },
   {
@@ -26,5 +27,13 @@ export const routes: Routes = [
     path: 'tabmenu',
     // loadComponent: () => import('./component/tabmenu/tabmenu.page').then( m => m.TabmenuPage)
     loadChildren: () => import("./component/tabmenu/tabmenu.routes").then(module => module.tabmenuRoutes),
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./screen/login/login.page').then( m => m.LoginPage)
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./screen/register/register.page').then( m => m.RegisterPage)
   },
 ];

@@ -38,7 +38,7 @@ export class CredencialService {
   }
 
   public inativarCredencial(codigo: number): Observable<any> {
-    return this.httpClient.delete<any>(`${this.URL}/${codigo}`);
+    return this.httpClient.patch<any>(`${this.URL}/${codigo}/inativar`, codigo);
   }
 
 }
