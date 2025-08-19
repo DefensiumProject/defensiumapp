@@ -74,6 +74,11 @@ ion-content {
                 border: solid 1.4px var(--blue-color-300);
             }
 
+            input.error {
+                color: red;
+                border: solid red 2px;
+            }
+
             ::placeholder {
                 font-weight: bold;
                 color: var(--gray-color-400);

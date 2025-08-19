@@ -15,24 +15,24 @@
 
   <section id="formulario">
 
-    <form>
+    <form [formGroup]="usuarioFormulario" (ngSubmit)="registrarUsuario()">
 
       <div class="form-item">
         <ion-label>Nome Completo</ion-label>
         <ion-icon name="mail-open-outline"></ion-icon>
-        <input type="text" placeholder="Informe o nome completo" maxlength="80" />
+        <input type="text" formControlName="nome" placeholder="Informe o nome completo" maxlength="80" />
       </div>
 
       <div class="form-item">
         <ion-label>E-mail</ion-label>
         <ion-icon name="mail-open-outline"></ion-icon>
-        <input type="text" placeholder="Informe o seu e-mail" maxlength="80" />
+        <input type="text" formControlName="usuario" placeholder="Informe o seu e-mail" maxlength="80" />
       </div>
 
       <div class="form-item">
         <ion-label>Senha</ion-label>
         <ion-icon name="shield-outline"></ion-icon>
-        <input [type]="tipoCampoInput" placeholder="Informe a sua senha" maxlength="60" />
+        <input [type]="tipoCampoInput" formControlName="senha" placeholder="Informe a sua senha" maxlength="60" />
         <div (click)="apresentarSenha()" class="icone-acessar">
           <ion-icon name="eye-off-outline" *ngIf="isApresentarSenha"></ion-icon>
           <ion-icon name="eye-outline" *ngIf="!isApresentarSenha"></ion-icon>
@@ -42,15 +42,16 @@
       <div class="form-item">
         <ion-label>Confirmar a Senha</ion-label>
         <ion-icon name="shield-outline"></ion-icon>
-        <input [type]="tipoCampoInput" placeholder="Repita a sua senha" maxlength="60" />
+        <input [type]="tipoCampoInput" formControlName="confirmarSenha" placeholder="Repita a sua senha" maxlength="60" [class.error]="isApresentarSenha" />
         <div (click)="apresentarSenha()" class="icone-acessar">
           <ion-icon name="eye-off-outline" *ngIf="isApresentarSenha"></ion-icon>
           <ion-icon name="eye-outline" *ngIf="!isApresentarSenha"></ion-icon>
         </div>
+        <span *ngIf="isApresetarErroCampoInput">As senha informadas não coincidem!</span>
       </div>
 
       <div class="form-item">
-        <ion-button expand="block" (click)="apresentarLoad()">Register</ion-button>
+        <ion-button type="submit" expand="block" (click)="apresentarLoad()">Register</ion-button>
       </div>
 
     </form>
