@@ -32,7 +32,7 @@
       <div class="form-item">
         <ion-label>Senha</ion-label>
         <ion-icon name="shield-outline"></ion-icon>
-        <input [type]="tipoCampoInput" formControlName="senha" placeholder="Informe a sua senha" maxlength="60" />
+        <input [type]="tipoCampoInput" formControlName="senha" placeholder="Informe a sua senha" maxlength="60" [class.error]="isApresetarErroCampoInput"/>
         <div (click)="apresentarSenha()" class="icone-acessar">
           <ion-icon name="eye-off-outline" *ngIf="isApresentarSenha"></ion-icon>
           <ion-icon name="eye-outline" *ngIf="!isApresentarSenha"></ion-icon>
@@ -42,7 +42,7 @@
       <div class="form-item">
         <ion-label>Confirmar a Senha</ion-label>
         <ion-icon name="shield-outline"></ion-icon>
-        <input [type]="tipoCampoInput" formControlName="confirmarSenha" placeholder="Repita a sua senha" maxlength="60" [class.error]="isApresentarSenha" />
+        <input [type]="tipoCampoInput" formControlName="confirmarSenha" placeholder="Repita a sua senha" maxlength="60" [class.error]="isApresetarErroCampoInput" />
         <div (click)="apresentarSenha()" class="icone-acessar">
           <ion-icon name="eye-off-outline" *ngIf="isApresentarSenha"></ion-icon>
           <ion-icon name="eye-outline" *ngIf="!isApresentarSenha"></ion-icon>
@@ -51,7 +51,7 @@
       </div>
 
       <div class="form-item">
-        <ion-button type="submit" expand="block" (click)="apresentarLoad()">Register</ion-button>
+        <ion-button type="submit" expand="block">Registrar</ion-button>
       </div>
 
     </form>

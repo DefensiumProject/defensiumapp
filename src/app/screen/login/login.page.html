@@ -3,10 +3,10 @@
   <div class="icone">
     <img src="../../../assets/security_a.png"/>
   </div>
-  
+
   <div class="header">
     <h1>Login</h1>
-    <p>Login to continue using the app</p>
+    <p>Informe seus dados de Acesso</p>
   </div>
 
   <section id="formulario">
@@ -16,13 +16,13 @@
       <div class="form-item">
         <ion-label>Usuário</ion-label>
         <ion-icon name="mail-open-outline"></ion-icon>
-        <input type="text" placeholder="Enter your e-mail" maxlength="80" />
+        <input type="text" placeholder="Informe seu Usuário" maxlength="80" />
       </div>
 
       <div class="form-item">
         <ion-label>Senha</ion-label>
         <ion-icon name="shield-outline"></ion-icon>
-        <input [type]="tipoCampoInput" placeholder="Enter Password" maxlength="60" />
+        <input [type]="tipoCampoInput" placeholder="Informe sua Senha" maxlength="60" />
         <div (click)="apresentarSenha()" class="icone-acessar">
           <ion-icon name="eye-off-outline" *ngIf="isApresentarSenha"></ion-icon>
           <ion-icon name="eye-outline" *ngIf="!isApresentarSenha"></ion-icon>

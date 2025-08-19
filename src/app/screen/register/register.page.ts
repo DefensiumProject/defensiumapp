@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { IonButton, IonContent, IonFooter, IonIcon, IonLabel, LoadingController } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import { chevronBackOutline, closeOutline, cloudDoneOutline, eyeOffOutline, eyeOutline, linkOutline, lockClosedOutline, mailOpenOutline, mailOutline, personOutline, shieldOutline } from 'ionicons/icons';
+import { UsuarioService } from 'src/app/service/usuario.service';
+import { UsuarioModel } from './../../model/usuario.model';
 
 @Component({
   selector: 'app-register',
@@ -28,6 +30,10 @@ export class RegisterPage implements OnInit {
   private formBuilder = inject(FormBuilder);
 
   public isApresetarErroCampoInput: boolean = false;
+
+  private usuarioService = inject(UsuarioService);
+
+  private usuarioModel!: UsuarioModel;
 
   constructor() {
     addIcons({chevronBackOutline,mailOpenOutline,shieldOutline,eyeOffOutline,eyeOutline,closeOutline,linkOutline,lockClosedOutline,cloudDoneOutline,personOutline,mailOutline});
@@ -71,7 +77,20 @@ export class RegisterPage implements OnInit {
   }
 
   public registrarUsuario() {
+    this.usuarioModel = this.usuarioFormulario.value as UsuarioModel;
     this.validarSenha(this.usuarioFormulario.value.senha, this.usuarioFormulario.value.confirmarSenha);
+    if (!this.isApresetarErroCampoInput) {
+      this.usuarioService.registrarUsuario(this.usuarioModel).subscribe({
+        next: (response: any) => {
+          console.log("Resposta: ", response);
+          sessionStorage.setItem("defensium-service-token", response.token);
+          sessionStorage.setItem("defensium-service-username", response.nome);
+        },
+        error: (response: any) => {
+          console.error("[Registrar Usuário] Falha ao tentar Registrar o Usuário!");
+        }
+      });
+    }
   }
 
   private validarSenha(senha: string, confirmarSenha: string) {
